@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nimmy — Oracle de la Forêt Sacrée</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Atmospheric layers -->
+  <div class="bg" style="background-image:url('assets/bg.jpg')"></div>
+  <div class="vignette"></div>
+  <div class="mist"></div>
+  <div id="fireflies" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="wordmark">
+      <span class="wordmark-star" aria-hidden="true">✦</span>
+      <div class="wordmark-text">
+        <span class="wordmark-main">Nimmy</span>
+        <span class="wordmark-sub" data-i18n="subtitle">Oracle de la Forêt Sacrée</span>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="lang-toggle" role="group" aria-label="Langue">
+        <button type="button" class="lang-btn active" data-lang-btn="fr">FR</button>
+        <span class="lang-sep">|</span>
+        <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Sanctuary -->
+  <main class="portal">
+    <!-- Oracle Portrait with Astral Ring -->
+    <section class="oracle-hero">
+      <div class="portrait-wrap">
+        <div class="portrait-glow" id="portraitGlow"></div>
+        <svg class="astral-ring" viewBox="0 0 160 160" aria-hidden="true">
+          <circle cx="80" cy="80" r="74" fill="none" stroke="currentColor" stroke-width="0.8" stroke-dasharray="4 6" opacity="0.55" />
+          <circle cx="80" cy="80" r="66" fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.35" />
+          <polygon points="80,4 83,10 80,16 77,10" fill="currentColor" opacity="0.85" />
+          <polygon points="80,144 83,150 80,156 77,150" fill="currentColor" opacity="0.85" />
+          <polygon points="4,80 10,77 16,80 10,83" fill="currentColor" opacity="0.85" />
+          <polygon points="144,80 150,77 156,80 150,83" fill="currentColor" opacity="0.85" />
+        </svg>
+        <img class="portrait" src="assets/character.jpg" alt="Nimmy" />
+      </div>
+
+      <div class="oracle-status" id="oracleStatus">
+        <span class="status-dot"></span>
+        <span class="status-text" data-i18n="statusReady">Dans la Clairière</span>
+      </div>
+
+      <p class="tagline" data-i18n="tagline">« La forêt se souvient de tous ceux qui l'ont traversée. »</p>
+    </section>
+
+    <!-- RPG Dialogue Panel -->
+    <section class="panel" aria-live="polite">
+      <span class="corner corner-tl" aria-hidden="true"></span>
+      <span class="corner corner-tr" aria-hidden="true"></span>
+      <span class="corner corner-bl" aria-hidden="true"></span>
+      <span class="corner corner-br" aria-hidden="true"></span>
+
+      <div class="panel-divider" aria-hidden="true">
+        <span></span><i>✦</i><span></span>
+      </div>
+
+      <div class="chat" id="chat"></div>
+    </section>
+
+    <!-- Quick Quest Prompts -->
+    <div class="quests" id="quests" role="group" aria-label="Quêtes rapides">
+      <button type="button" class="quest-chip" data-quest="gaming" data-i18n="questGaming">✦ Astuces Gaming (GTA, RPG…)</button>
+      <button type="button" class="quest-chip" data-quest="code" data-i18n="questCode">✦ Aide Code & Debug</button>
+      <button type="button" class="quest-chip" data-quest="reco" data-i18n="questReco">✦ Idée de jeu</button>
+    </div>
+
+    <!-- Composer -->
+    <form class="composer" id="composer">
+      <input
+        type="text"
+        id="messageInput"
+        autocomplete="off"
+        maxlength="4000"
+        data-i18n-placeholder="placeholder"
+        placeholder="Interroge l'oracle..."
+      />
+      <button type="submit" id="sendBtn">
+        <span data-i18n="send">Envoyer</span>
+        <span class="send-arrow" aria-hidden="true">✦</span>
+      </button>
+    </form>
+
+    <button type="button" class="reset-link" id="resetBtn" data-i18n="reset">Réinitialiser la quête</button>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
